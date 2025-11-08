@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
+import edu.baylor.ecs.si.TimerException;
 
 public class Timer {
 	
@@ -41,9 +42,11 @@ public class Timer {
 			logger.severe("InterruptedException rised");
 			throw new TimerException("Sleep exception", e);
 		} finally {
-			logger.info("Calling took: "+ (System.currentTimeMillis() - timeNow));
-			logger.info("* should take: "+ timeToWait);
+			if (timeNow != null) {
+				logger.info("Calling took: " + (System.currentTimeMillis() - timeNow));
+				logger.info("* should take: " + timeToWait);
+			}
 		}
-		return timeNow;
+		return System.currentTimeMillis() - timeNow;
 	}
 }
